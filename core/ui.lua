@@ -1,10 +1,12 @@
-local baseUrl = ...
-assert(type(baseUrl) == "string", "[stacked] A base URL is required to load WindUI.")
+local baseUrl, windUI = ...
 
-local windUISource = game:HttpGet(baseUrl .. "/vendor/windui.lua")
-local loadWindUI, compileError = loadstring(windUISource, "@stacked/vendor/windui.lua")
-assert(loadWindUI, compileError)
-local windUI = loadWindUI()
+if not windUI then
+    assert(type(baseUrl) == "string", "[stacked] A base URL is required to load WindUI.")
+    local windUISource = game:HttpGet(baseUrl .. "/vendor/windui.lua")
+    local loadWindUI, compileError = loadstring(windUISource, "@stacked/vendor/windui.lua")
+    assert(loadWindUI, compileError)
+    windUI = loadWindUI()
+end
 
 local grayscaleTheme = table.clone(windUI:GetThemes().Dark)
 grayscaleTheme.Name = "stacked"
