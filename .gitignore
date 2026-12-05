@@ -6,3 +6,6 @@
 
 /develop/games/*-preview-v[0-9]*.lua
 /games/*-preview-v[0-9]*.lua
+
+# Local decompiled Roblox references
+/develop/reference/decompiled/
