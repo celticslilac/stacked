@@ -1,13 +1,13 @@
 local baseUrl = ...
-assert(type(baseUrl) == "string", "[StackedHub] A base URL is required to load WindUI.")
+assert(type(baseUrl) == "string", "[stacked] A base URL is required to load WindUI.")
 
 local windUISource = game:HttpGet(baseUrl .. "/vendor/windui.lua")
-local loadWindUI, compileError = loadstring(windUISource, "@StackedHub/vendor/windui.lua")
+local loadWindUI, compileError = loadstring(windUISource, "@stacked/vendor/windui.lua")
 assert(loadWindUI, compileError)
 local windUI = loadWindUI()
 
 local grayscaleTheme = table.clone(windUI:GetThemes().Dark)
-grayscaleTheme.Name = "StackedHub"
+grayscaleTheme.Name = "stacked"
 for property, value in pairs(grayscaleTheme) do
     if typeof(value) == "Color3" then
         local brightness = 0.2126 * value.R + 0.7152 * value.G + 0.0722 * value.B

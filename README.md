@@ -1,13 +1,13 @@
-# StackedHub
+# stacked
 
-StackedHub is a WindUI scaffold with an original demo that runs in a Roblox client supporting `game:HttpGet` and `loadstring`. The demo only changes its own UI state.
+stacked is a WindUI scaffold with an original demo that runs in a Roblox client supporting `game:HttpGet` and `loadstring`. The demo only changes its own UI state.
 
 ## Try the demo
 
-After publishing the standalone repository to `celticslilac/StackedHub` on `main`, run:
+After publishing the standalone repository to `celticslilac/stacked` on `main`, run:
 
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/celticslilac/StackedHub/main/games/example.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/celticslilac/stacked/main/games/example.lua"))()
 ```
 
 Alternatively, fetch `loader.lua` from the same base URL. With an empty place map, the loader opens the demo from any place. Once the map contains game modules, the loader uses `game.PlaceId` and reports unsupported places. The example stays directly loadable in either case.

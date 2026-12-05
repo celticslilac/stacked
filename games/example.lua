@@ -1,14 +1,14 @@
-local DEFAULT_BASE_URL = "https://raw.githubusercontent.com/celticslilac/StackedHub/main"
+local DEFAULT_BASE_URL = "https://raw.githubusercontent.com/celticslilac/stacked/main"
 local DETAILED_MESSAGE = "The window, tabs, and controls are ready to try."
 local SHORT_MESSAGE = "Preview ready."
 
 local baseUrl = (...) or DEFAULT_BASE_URL
 
 local source = game:HttpGet(baseUrl .. "/core/ui.lua")
-local loadUI, compileError = loadstring(source, "@StackedHub/core/ui.lua")
+local loadUI, compileError = loadstring(source, "@stacked/core/ui.lua")
 assert(loadUI, compileError)
 local ui = loadUI(baseUrl)
-local window = ui.createWindow("StackedHub")
+local window = ui.createWindow("stacked")
 
 local previewState = {
     includeDetails = true,
@@ -25,7 +25,7 @@ overviewTab:Button({
     Desc = "Preview the notification style.",
     Callback = function()
         local message = previewState.includeDetails and DETAILED_MESSAGE or SHORT_MESSAGE
-        ui.notify("StackedHub", message)
+        ui.notify("stacked", message)
     end,
 })
 
