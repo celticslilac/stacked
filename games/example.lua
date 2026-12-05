@@ -2,12 +2,15 @@ local DEFAULT_BASE_URL = "https://raw.githubusercontent.com/celticslilac/stacked
 local DETAILED_MESSAGE = "The window, tabs, and controls are ready to try."
 local SHORT_MESSAGE = "Preview ready."
 
-local baseUrl = (...) or DEFAULT_BASE_URL
+local baseUrl, ui = ...
 
-local source = game:HttpGet(baseUrl .. "/core/ui.lua")
-local loadUI, compileError = loadstring(source, "@stacked/core/ui.lua")
-assert(loadUI, compileError)
-local ui = loadUI(baseUrl)
+if not ui then
+    baseUrl = baseUrl or DEFAULT_BASE_URL
+    local uiSource = game:HttpGet(baseUrl .. "/core/ui.lua")
+    local loadUI, compileError = loadstring(uiSource, "@stacked/core/ui.lua")
+    assert(loadUI, compileError)
+    ui = loadUI(baseUrl)
+end
 local window = ui.createWindow("stacked")
 
 local previewState = {
