@@ -1,0 +1,8 @@
+
+# Generated local Roblox preview
+/dev-preview.lua
+
+/engine/preview-builder/target/
+
+/develop/games/*-preview-v[0-9]*.lua
+/games/*-preview-v[0-9]*.lua
