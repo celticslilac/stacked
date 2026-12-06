@@ -1,5 +1,5 @@
 -- Replace the value with the folder printed by step 002.
-local folder = "stacked-dump-133429828096108-1796492764"
+local folder = "stacked-dump-134649509355224-1796499292"
 
 if not isfile(folder .. "/manifest.tsv") then
     warn("Manifest not found. Check the folder name from step 002.")
